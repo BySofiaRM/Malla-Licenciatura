@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malla Curricular – Licenciatura en Lenguas Extranjeras · UNAD</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff0f5;
+    --col-bg: #fff8fb;
+    --border: #f7d6e8;
+    --text: #4a2035;
+    --muted: #a07888;
+    --accent: #d4608a;
+    --approved: #c2547a;
+    --approved-bg: #fde8f2;
+    --locked-bg: #fdf5f8;
+    --available-bg: #fce4f0;
+    --elective-bg: #fff0e8;
+    --inprogress-bg: #fff8e1;
+    --shadow: 0 2px 12px rgba(200,80,120,0.09);
+    --radius: 10px;
+    --arrow-color: #e8b0cc;
+    --arrow-approved: #d4608a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  header {
+    background: linear-gradient(135deg, #c2547a 0%, #e8849a 100%);
+    color: #fff0f5; padding: 20px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 200;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.22);
+  }
+  header h1 { font-family: 'DM Serif Display', serif; font-size: 1.35rem; letter-spacing: -0.01em; display:flex; align-items:center; gap:10px; }
+  header .sub { font-size: 0.76rem; color: #fce4ee; font-weight: 300; margin-top:2px; }
+  .progress-bar-wrap { display: flex; align-items: center; gap: 12px; }
+  .progress-bar-outer { width: 170px; height: 6px; background: rgba(255,255,255,0.25); border-radius: 3px; overflow: hidden; }
+  .progress-bar-inner { height: 100%; background: #fff0f5; border-radius: 3px; transition: width 0.5s ease; }
+  .progress-text { font-size: 0.76rem; color: #fce4ee; white-space: nowrap; }
+  .reset-btn {
+    background: transparent; border: 1px solid rgba(255,255,255,0.35);
+    color: #fce4ee; font-size: 0.73rem; padding: 5px 13px;
+    border-radius: 20px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+  }
+  .reset-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+  /* Deco banner */
+  .deco-banner {
+    background: linear-gradient(135deg, #d4608a 0%, #e8849a 60%, #f0a0b0 100%);
+    padding: 22px 40px 18px;
+    display: flex; align-items: center; gap: 28px;
+    overflow: hidden; position: relative;
+  }
+  .deco-banner::before {
+    content:''; position:absolute; inset:0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.015) 20px, rgba(255,255,255,0.015) 40px);
+  }
+  .deco-icons { display: flex; gap: 14px; flex-wrap: wrap; position:relative; }
+  .deco-icon-wrap {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 11px 14px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    color: rgba(255,255,255,0.7); font-size: 0.66rem; font-weight: 500;
+    letter-spacing: 0.04em; text-transform: uppercase; min-width: 68px;
+  }
+  .deco-text { color: rgba(255,255,255,0.45); font-size: 0.78rem; line-height: 1.6; max-width: 280px; position:relative; }
+  .deco-text strong { color: rgba(255,255,255,0.88); font-family: 'DM Serif Display', serif; font-size: 0.98rem; display: block; margin-bottom: 3px; }
+
+  /* Legend */
+  .legend {
+    display: flex; gap: 16px; padding: 11px 40px;
+    background: var(--col-bg); border-bottom: 1px solid var(--border);
+    flex-wrap: wrap; align-items: center;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.74rem; color: var(--muted); }
+  .legend-dot { width: 11px; height: 11px; border-radius: 3px; }
+
+  /* Main */
+  .main { padding: 28px 22px; overflow-x: auto; position: relative; }
+  .canvas-wrap { position: relative; min-width: max-content; }
+  .grid { display: flex; gap: 18px; align-items: flex-start; position: relative; z-index: 2; }
+  #arrowSvg { position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; overflow:visible; }
+
+  /* Columns */
+  .period-col { width: 210px; flex-shrink: 0; }
+  .period-header {
+    background: linear-gradient(135deg, #880e4f, #c2185b);
+    color: #f0f4f8; border-radius: var(--radius) var(--radius) 0 0;
+    padding: 10px 14px; font-family: 'DM Serif Display', serif; font-size: 0.9rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .period-credits { font-family: 'DM Sans', sans-serif; font-size: 0.68rem; color: #f8bbd0; font-weight: 400; }
+  .period-body {
+    background: var(--col-bg); border: 1px solid var(--border); border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 9px; display: flex; flex-direction: column; gap: 7px;
+  }
+
+  /* Cards */
+  .course-card {
+    border-radius: 8px; padding: 9px 11px;
+    cursor: pointer; position: relative;
+    transition: all 0.2s ease; border: 1.5px solid transparent; user-select: none;
+  }
+  .course-card:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .course-card.available   { background: var(--available-bg); border-color: #f48fb1; }
+  .course-card.approved    { background: var(--approved-bg);  border-color: #e91e8c; }
+  .course-card.locked      { background: var(--locked-bg);    border-color: var(--border); cursor: not-allowed; opacity: 0.7; }
+  .course-card.elective    { background: var(--elective-bg);  border-color: #ffcc80; }
+  .course-card.inprogress  { background: var(--inprogress-bg); border-color: #ffd54f; }
+
+  .course-name { font-size: 0.79rem; font-weight: 500; line-height: 1.3; margin-bottom: 5px; padding-right: 20px; }
+  .course-meta { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .badge { font-size: 0.65rem; padding: 2px 6px; border-radius: 20px; font-weight: 500; }
+  .badge-code     { background: #fce4ec; color: var(--muted); }
+  .badge-credits  { background: #fce4ec; color: #ad1457; }
+  .badge-nota     { background: #f8bbd0; color: #880e4f; font-weight: 700; }
+  .badge-cursando { background: #fff0b8; color: #705000; font-weight: 600; }
+  .badge-eng      { background: #fce4ec; color: #880e4f; font-size: 0.62rem; }
+  .course-card.approved .badge-code    { background: #f48fb1; color: #880e4f; }
+  .course-card.approved .badge-credits { background: #f48fb1; color: #880e4f; }
+  .status-icon { position: absolute; top: 7px; right: 8px; font-size: 0.8rem; }
+
+  .tooltip {
+    display: none; position: absolute;
+    bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+    background: #1a2030; color: #f0f4f8;
+    font-size: 0.69rem; padding: 7px 11px; border-radius: 6px;
+    white-space: normal; width: 180px; z-index: 500; line-height: 1.5; pointer-events: none;
+  }
+  .tooltip::after { content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%); border:5px solid transparent; border-top-color:#1a2030; }
+  .course-card.locked:hover .tooltip { display: block; }
+
+  /* Modal */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.52); z-index:400; align-items:center; justify-content:center; }
+  .modal-overlay.active { display:flex; }
+  .modal { background:#fff; border-radius:14px; width:500px; max-width:95vw; max-height:88vh; overflow-y:auto; box-shadow:0 20px 60px rgba(0,0,0,0.22); }
+  .modal-header { padding:18px 22px 14px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:flex-start; position:sticky; top:0; background:#fff; z-index:1; }
+  .modal-header h3 { font-family:'DM Serif Display',serif; font-size:1.05rem; max-width:390px; line-height:1.3; }
+  .modal-close { background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--muted); padding:2px 6px; }
+  .modal-body { padding:16px 22px 22px; }
+  .status-tabs { display:flex; gap:8px; margin-bottom:18px; }
+  .status-tab { flex:1; padding:9px 0; border-radius:8px; border:1.5px solid var(--border); background:#fafafa; font-family:'DM Sans',sans-serif; font-size:0.8rem; font-weight:500; cursor:pointer; text-align:center; transition:all 0.15s; color:var(--muted); }
+  .status-tab:hover { border-color:#aaa; color:var(--text); }
+  .status-tab.active-approved   { background:var(--approved-bg);    border-color:#e91e8c; color:var(--approved); }
+  .status-tab.active-inprogress { background:var(--inprogress-bg);  border-color:#e0b030; color:#705000; }
+  .nota-section { margin-bottom:4px; }
+  .nota-label { font-size:0.79rem; font-weight:600; margin-bottom:8px; display:block; }
+  .nota-input-row { display:flex; gap:10px; align-items:center; }
+  .nota-input { width:110px; padding:8px 12px; border-radius:8px; border:1.5px solid var(--border); font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:600; outline:none; transition:border 0.15s; }
+  .nota-input:focus { border-color:var(--approved); }
+  .nota-hint { font-size:0.7rem; color:var(--muted); }
+  .nota-quick { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .nota-chip { padding:4px 10px; border-radius:20px; border:1.5px solid var(--border); font-size:0.74rem; font-weight:600; cursor:pointer; background:#fafafa; transition:all 0.12s; color:var(--muted); }
+  .nota-chip:hover,.nota-chip.active { background:var(--approved-bg); border-color:#e91e8c; color:var(--approved); }
+  .modal-divider { height:1px; background:var(--border); margin:16px 0; }
+  .modal-section-title { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:10px; font-weight:600; }
+  .elective-option { display:flex; align-items:center; justify-content:space-between; padding:9px 13px; border-radius:8px; border:1.5px solid var(--border); margin-bottom:7px; cursor:pointer; transition:all 0.15s; background:#fafafa; }
+  .elective-option:hover    { border-color:#e91e8c; background:var(--available-bg); }
+  .elective-option.selected { border-color:var(--approved); background:var(--approved-bg); }
+  .elective-option-name { font-size:0.79rem; font-weight:500; line-height:1.3; }
+  .elective-option-meta { display:flex; gap:5px; flex-shrink:0; margin-left:8px; }
+  .modal-actions { display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; align-items:center; }
+  .btn { padding:9px 20px; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:0.8rem; font-weight:600; cursor:pointer; border:none; transition:all 0.2s; }
+  .btn-primary   { background:var(--accent); color:#fff; }
+  .btn-primary:hover { background:#880e4f; }
+  .btn-secondary { background:var(--border); color:var(--text); }
+  .btn-secondary:hover { background:#c8d0dc; }
+  .btn-danger    { background:#fde8e8; color:#8b2020; margin-left:auto; }
+  .btn-danger:hover { background:#f5c0c0; }
+
+  @media (max-width:768px) {
+    header { padding:14px 18px; flex-wrap:wrap; gap:10px; }
+    .legend { padding:10px 18px; }
+    .main { padding:18px 10px; }
+    .progress-bar-wrap { display:none; }
+    .deco-banner { padding:14px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <circle cx="13" cy="8" r="5" fill="#7ec8a0" opacity="0.8"/>
+        <path d="M4 20 C4 15 9 12 13 12 C17 12 22 15 22 20" stroke="#a0b8d8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M10 4 L13 2 L16 4" stroke="#f0c880" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Licenciatura en Lenguas Extranjeras con Énfasis en Inglés
+    </h1>
+    <div class="sub">Universidad Nacional Abierta y a Distancia · UNAD · SNIES: 107200</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+      <span class="progress-text" id="progressText">0 / 0 créditos</span>
+    </div>
+    <button class="reset-btn" onclick="resetProgress()">↺ Reiniciar</button>
+  </div>
+</header>
+
+<!-- Deco banner -->
+<div class="deco-banner">
+  <div class="deco-icons">
+    <div class="deco-icon-wrap">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+        <rect x="3" y="5" width="24" height="20" rx="3" fill="#7ec8a0" fill-opacity="0.2" stroke="#7ec8a0" stroke-width="1.4"/>
+        <text x="15" y="19" text-anchor="middle" font-size="10" fill="#7ec8a0" font-weight="bold" font-family="serif">A</text>
+        <line x1="8" y1="23" x2="22" y2="23" stroke="#7ec8a0" stroke-width="1" opacity="0.5"/>
+      </svg>
+      <span>Inglés</span>
+    </div>
+    <div class="deco-icon-wrap">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+        <circle cx="15" cy="12" r="7" stroke="#a0b8d8" stroke-width="1.4" fill="#a0b8d8" fill-opacity="0.15"/>
+        <path d="M8 24 C8 19 11 17 15 17 C19 17 22 19 22 24" stroke="#a0b8d8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <line x1="11" y1="10" x2="19" y2="10" stroke="#a0b8d8" stroke-width="1" stroke-linecap="round"/>
+        <line x1="11" y1="13" x2="17" y2="13" stroke="#a0b8d8" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <span>Docencia</span>
+    </div>
+    <div class="deco-icon-wrap">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+        <path d="M5 8 L15 4 L25 8 L15 12 Z" fill="#f0c880" fill-opacity="0.3" stroke="#f0c880" stroke-width="1.4"/>
+        <path d="M8 10 L8 20 C8 23 11 25 15 25 C19 25 22 23 22 20 L22 10" stroke="#f0c880" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <line x1="25" y1="8" x2="25" y2="20" stroke="#f0c880" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="23" y1="20" x2="27" y2="20" stroke="#f0c880" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span>Pedagogía</span>
+    </div>
+    <div class="deco-icon-wrap">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+        <circle cx="10" cy="15" r="6" stroke="#d8a0d8" stroke-width="1.4" fill="#d8a0d8" fill-opacity="0.15"/>
+        <circle cx="20" cy="15" r="6" stroke="#a0d8d8" stroke-width="1.4" fill="#a0d8d8" fill-opacity="0.15"/>
+        <text x="10" y="19" text-anchor="middle" font-size="7" fill="#d8a0d8" font-weight="bold">ES</text>
+        <text x="20" y="19" text-anchor="middle" font-size="7" fill="#a0d8d8" font-weight="bold">EN</text>
+      </svg>
+      <span>Bilingüe</span>
+    </div>
+    <div class="deco-icon-wrap">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+        <rect x="4" y="6" width="16" height="20" rx="2" fill="#f0a080" fill-opacity="0.2" stroke="#f0a080" stroke-width="1.4"/>
+        <rect x="10" y="10" width="16" height="20" rx="2" fill="#f0a080" fill-opacity="0.1" stroke="#f0a080" stroke-width="1" stroke-dasharray="3,2"/>
+        <line x1="7" y1="11" x2="17" y2="11" stroke="#f0a080" stroke-width="1" stroke-linecap="round"/>
+        <line x1="7" y1="14" x2="17" y2="14" stroke="#f0a080" stroke-width="1" stroke-linecap="round"/>
+        <line x1="7" y1="17" x2="13" y2="17" stroke="#f0a080" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <span>Currículo</span>
+    </div>
+    <div class="deco-icon-wrap">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+        <circle cx="15" cy="15" r="10" stroke="#80d8c0" stroke-width="1.4" fill="#80d8c0" fill-opacity="0.1"/>
+        <ellipse cx="15" cy="15" rx="4" ry="10" stroke="#80d8c0" stroke-width="1" fill="none"/>
+        <line x1="5" y1="15" x2="25" y2="15" stroke="#80d8c0" stroke-width="1" stroke-linecap="round"/>
+        <line x1="8" y1="10" x2="22" y2="10" stroke="#80d8c0" stroke-width="0.8" stroke-linecap="round"/>
+        <line x1="8" y1="20" x2="22" y2="20" stroke="#80d8c0" stroke-width="0.8" stroke-linecap="round"/>
+      </svg>
+      <span>Intercultural</span>
+    </div>
+  </div>
+  <div class="deco-text">
+    <strong>Malla Curricular Interactiva</strong>
+    Cada idioma que aprendes es una nueva ventana al mundo. ¡Tú puedes con esto! 🌍<br>Haz clic en cada materia para registrar tu avance.
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#fce4f0;border:1.5px solid #e090b8"></div>Disponible</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#fde8f2;border:1.5px solid #d4608a"></div>Aprobada</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#fff0b8;border:1.5px solid #e0b030"></div>Cursando</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#fdf5f8;border:1.5px solid #e8c8d8"></div>Bloqueada</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#fff0e8;border:1.5px solid #f0b890"></div>Electiva</div>
+  <div class="legend-item" style="display:flex;align-items:center;gap:5px;">
+    <svg width="28" height="10" viewBox="0 0 28 10"><line x1="0" y1="5" x2="20" y2="5" stroke="#e8b0cc" stroke-width="1.5" stroke-dasharray="4,2"/><polygon points="20,2 28,5 20,8" fill="#e8b0cc"/></svg>
+    <span>Correlatividad</span>
+  </div>
+  <div class="legend-item" style="font-size:0.72rem;color:var(--muted);">💡 Clic para registrar estado y nota</div>
+</div>
+
+<div class="main">
+  <div class="canvas-wrap" id="canvasWrap">
+    <svg id="arrowSvg" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrowHead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="var(--arrow-color)"/>
+        </marker>
+        <marker id="arrowHeadApproved" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="var(--arrow-approved)"/>
+        </marker>
+      </defs>
+    </svg>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Registrar materia</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="status-tabs">
+        <button class="status-tab" id="tabApproved"   onclick="setModalTab('approved')">✓ Aprobada</button>
+        <button class="status-tab" id="tabInprogress" onclick="setModalTab('inprogress')">⏳ Cursando</button>
+      </div>
+      <div id="notaSection" class="nota-section">
+        <label class="nota-label">Nota obtenida <span style="font-weight:300;color:var(--muted)">(opcional)</span></label>
+        <div class="nota-input-row">
+          <input type="number" class="nota-input" id="notaInput" min="0" max="5" step="0.1" placeholder="ej: 4.5">
+          <span class="nota-hint">Escala 0.0 – 5.0</span>
+        </div>
+        <div class="nota-quick">
+          <span class="nota-chip" onclick="setNota(3.0)">3.0</span>
+          <span class="nota-chip" onclick="setNota(3.5)">3.5</span>
+          <span class="nota-chip" onclick="setNota(4.0)">4.0</span>
+          <span class="nota-chip" onclick="setNota(4.5)">4.5</span>
+          <span class="nota-chip" onclick="setNota(5.0)">5.0</span>
+        </div>
+      </div>
+      <div id="electiveSection" style="display:none;">
+        <div class="modal-divider"></div>
+        <div class="modal-section-title">Selecciona la materia cursada</div>
+        <div id="modalOptions"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary"   onclick="confirmModal()">✓ Guardar</button>
+        <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn-danger"    id="btnClear" onclick="clearCourse()" style="display:none;">✕ Limpiar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== ELECTIVE OPTIONS ====================
+const COMP_COMPLEMENTARIA = [
+  {name:"Hoja de Vida",code:"300040",credits:1},
+  {name:"Salud Oral",code:"80003",credits:2},
+  {name:"Guitarra",code:"80005",credits:1},
+  {name:"Pedagogía para la Solución de Conflictos",code:"80008",credits:2},
+  {name:"Discapacidad y Sexualidad",code:"80011",credits:2},
+  {name:"Proyecto de Vida",code:"80002",credits:2},
+  {name:"La Persona como Ser Trascendente",code:"80004",credits:2},
+  {name:"Protocolo",code:"80007",credits:1},
+  {name:"Teatro",code:"80010",credits:1},
+  {name:"Danza",code:"80012",credits:2}
+];
+const COMP_INTERDISCIPLINAR = [
+  {name:"Curso Electivo Lengua Extranjera A1",code:"—",credits:3},
+  {name:"Curso Electivo Lengua Extranjera A2",code:"—",credits:3},
+  {name:"Inclusión Social",code:"40004",credits:3},
+  {name:"Sostenibilidad, Desarrollo y Calidad de Vida",code:"40006",credits:3},
+  {name:"Cultura Política",code:"90007",credits:2},
+  {name:"Emprendimiento Solidario",code:"105020",credits:3},
+  {name:"Estadística Descriptiva",code:"204040",credits:3},
+  {name:"Sujeto, Comunidad e Interacción Social",code:"40005",credits:3},
+  {name:"Educación Ambiental",code:"358028",credits:3},
+  {name:"Fundamentos de Gestión Integral",code:"112001",credits:3},
+  {name:"Responsabilidad Social Empresarial",code:"120002",credits:3},
+  {name:"Investigación Cualitativa",code:"105019",credits:3}
+];
+const COMP_DISC_COMUN = [
+  {name:"Diseño de Ambientes de Aprendizaje",code:"50003",credits:3},
+  {name:"Comunicación Escrita",code:"50017",credits:2},
+  {name:"Razonamiento Cuantitativo",code:"50020",credits:2},
+  {name:"Desarrollo Psicobiológico de la Infancia y la Adolescencia",code:"514520",credits:3},
+  {name:"Modelos Pedagógicos",code:"518025",credits:3},
+  {name:"Legislación Educativa",code:"520024",credits:3},
+  {name:"Educación Inclusiva en Ambientes de Aprendizaje",code:"50011",credits:3},
+  {name:"Competencias Ciudadanas",code:"50018",credits:2},
+  {name:"Etnografía",code:"401432",credits:3},
+  {name:"Innovación e Investigación en Educación",code:"514521",credits:3},
+  {name:"Pensamiento Crítico y Ciudadanía",code:"520028",credits:3},
+  {name:"Latex",code:"511001",credits:3},
+  {name:"Competencias Comunicativas Docentes",code:"50016",credits:2},
+  {name:"Lectura Crítica",code:"50019",credits:2},
+  {name:"Lectura y Escritura Académicas",code:"514519",credits:3},
+  {name:"Pedagogía Social Solidaria",code:"517032",credits:3},
+  {name:"Resiliencia",code:"712003",credits:3}
+];
+const COMP_DISC_ESP = [
+  {name:"Curso Electivo Lengua Extranjera B1",code:"—",credits:3},
+  {name:"Curso Electivo Lengua Extranjera B1+",code:"—",credits:3},
+  {name:"Lengua Materna II",code:"551002",credits:2},
+  {name:"Educational Management",code:"551030",credits:2},
+  {name:"Didactics of Science",code:"551033",credits:3},
+  {name:"Language and Culture",code:"551036",credits:2},
+  {name:"English Composition I",code:"450073",credits:2},
+  {name:"English Literature",code:"551029",credits:2},
+  {name:"Didactics of Mathematics",code:"551032",credits:3},
+  {name:"Educational Governance in a Global Context",code:"503438696",credits:3},
+  {name:"Teaching English for Specific Purposes",code:"551038",credits:3},
+  {name:"Qualitative and Quantitative Research",code:"551031",credits:2},
+  {name:"Foundations of Bilingual Education",code:"503438697",credits:3},
+  {name:"Translation Techniques",code:"551037",credits:2},
+  {name:"English Composition II",code:"450058",credits:3}
+];
+
+// ==================== PERIODS DATA ====================
+const PERIODS = [
+  { id:1, label:"Periodo 1", credits:15, courses:[
+    { id:"p1_01", name:"Elementary English", code:"503438689", credits:3, prereqs:[], tag:"eng" },
+    { id:"p1_02", name:"Introducción a la Licenciatura en Lenguas Extranjeras con Énfasis en Inglés", code:"503438688", credits:3, prereqs:[] },
+    { id:"p1_03", name:"Cátedra Unadista", code:"80017", credits:3, prereqs:[] },
+    { id:"p1_04", name:"Competencias Comunicativas", code:"40003", credits:3, prereqs:[] },
+    { id:"p1_05", name:"Ética y Ciudadanía", code:"40002", credits:3, prereqs:[] },
+  ]},
+  { id:2, label:"Periodo 2", credits:16, courses:[
+    { id:"p2_01", name:"English I", code:"518002", credits:3, prereqs:["p1_01"], tag:"eng" },
+    { id:"p2_02", name:"Epistemología e Historia de la Pedagogía", code:"520027", credits:3, prereqs:[] },
+    { id:"p2_03", name:"Prestación Servicio Social Unadista", code:"700004", credits:0, prereqs:[] },
+    { id:"p2_04", name:"Matemáticas para la Resolución de Problemas", code:"517031", credits:3, prereqs:[] },
+    { id:"p2_05", name:"Pensamiento Lógico y Matemático", code:"200611", credits:3, prereqs:[] },
+    { id:"p2_06", name:"Herramientas Digitales para la Gestión del Conocimiento", code:"200610", credits:3, prereqs:[] },
+  ]},
+  { id:3, label:"Periodo 3", credits:16, courses:[
+    { id:"p3_01", name:"English II", code:"518007", credits:3, prereqs:["p2_01"], tag:"eng" },
+    { id:"p3_02", name:"Teorías del Aprendizaje", code:"517022", credits:3, prereqs:["p2_02"] },
+    { id:"p3_03", name:"Fundamentos y Generalidades de la Investigación", code:"150001", credits:3, prereqs:[] },
+    { id:"p3_04", name:"Introduction to Linguistics", code:"503438691", credits:3, prereqs:["p2_01"], tag:"eng" },
+    { id:"p3_05", name:"Foreign Language Acquisition and Learning", code:"518015", credits:3, prereqs:["p2_01"], tag:"eng" },
+    { id:"p3_06", name:"Lengua Materna", code:"518003", credits:3, prereqs:[] },
+  ]},
+  { id:4, label:"Periodo 4", credits:16, courses:[
+    { id:"p4_01", name:"English III", code:"518008", credits:3, prereqs:["p3_01"], tag:"eng" },
+    { id:"p4_02", name:"Evaluación", code:"520026", credits:3, prereqs:["p3_02"] },
+    { id:"p4_03", name:"Didáctica", code:"517020", credits:3, prereqs:["p3_02"] },
+    { id:"p4_04", name:"English Phonetics", code:"518014", credits:3, prereqs:["p3_01"], tag:"eng" },
+    { id:"p4_05", name:"Ética de la Profesión Docente", code:"520025", credits:3, prereqs:[] },
+    { id:"p4_06", name:"Curso Electivo Formación Complementaria", code:"—", credits:1, prereqs:[], isElective:true,
+      electiveOptions: COMP_COMPLEMENTARIA },
+  ]},
+  { id:5, label:"Periodo 5", credits:18, courses:[
+    { id:"p5_01", name:"English IV", code:"518009", credits:3, prereqs:["p4_01"], tag:"eng" },
+    { id:"p5_02", name:"Enfoques Curriculares", code:"517021", credits:3, prereqs:["p4_03"] },
+    { id:"p5_03", name:"Methodology in Foreign Language Teaching", code:"518005", credits:3, prereqs:["p4_01","p4_03"], tag:"eng" },
+    { id:"p5_04", name:"Didactics of English", code:"503438690", credits:3, prereqs:["p4_01","p4_03"], tag:"eng" },
+    { id:"p5_05", name:"Administración y Gestión Educativas", code:"500001", credits:3, prereqs:[] },
+    { id:"p5_06", name:"Curso Electivo Interdisciplinar Básico Común", code:"—", credits:3, prereqs:[], isElective:true,
+      electiveOptions: COMP_INTERDISCIPLINAR },
+  ]},
+  { id:6, label:"Periodo 6", credits:17, courses:[
+    { id:"p6_01", name:"English V", code:"518010", credits:3, prereqs:["p5_01"], tag:"eng" },
+    { id:"p6_02", name:"Educación para la Transformación Social", code:"517027", credits:3, prereqs:["p5_02"] },
+    { id:"p6_03", name:"Teaching English to Children, Adolescents and Adults", code:"518004", credits:3, prereqs:["p5_03","p5_04"], tag:"eng" },
+    { id:"p6_04", name:"Materials Design in EFL", code:"503438692", credits:3, prereqs:["p5_04"], tag:"eng" },
+    { id:"p6_05", name:"Curso Electivo Disciplinar Específico", code:"—", credits:2, prereqs:[], isElective:true,
+      electiveOptions: COMP_DISC_ESP },
+    { id:"p6_06", name:"Curso Electivo Interdisciplinar Básico Común", code:"—", credits:3, prereqs:["p5_06"], isElective:true,
+      electiveOptions: COMP_INTERDISCIPLINAR },
+  ]},
+  { id:7, label:"Periodo 7", credits:17, courses:[
+    { id:"p7_01", name:"English VI", code:"518011", credits:3, prereqs:["p6_01"], tag:"eng" },
+    { id:"p7_02", name:"Escenarios Educativos Inclusivos", code:"517028", credits:3, prereqs:["p6_02"] },
+    { id:"p7_03", name:"Technology in Foreign Language Teaching", code:"518006", credits:3, prereqs:["p6_03"], tag:"eng" },
+    { id:"p7_04", name:"Intercultural Competence in ELT", code:"503438693", credits:3, prereqs:["p6_03"], tag:"eng" },
+    { id:"p7_05", name:"Testing and Evaluation in ELT", code:"518023", credits:3, prereqs:["p6_03","p4_02"], tag:"eng" },
+    { id:"p7_06", name:"Curso Electivo Disciplinar Específico", code:"—", credits:2, prereqs:["p6_05"], isElective:true,
+      electiveOptions: COMP_DISC_ESP },
+  ]},
+  { id:8, label:"Periodo 8", credits:17, courses:[
+    { id:"p8_01", name:"English VII – English Conversation", code:"518012", credits:3, prereqs:["p7_01"], tag:"eng" },
+    { id:"p8_02", name:"Investigación Educativa y Pedagógica", code:"517023", credits:3, prereqs:["p3_03","p7_02"] },
+    { id:"p8_03", name:"Integral Pedagogical Practice", code:"518018", credits:3, prereqs:["p7_03","p7_04"], tag:"eng" },
+    { id:"p8_04", name:"Curso Electivo Disciplinar Específico", code:"—", credits:2, prereqs:["p7_06"], isElective:true,
+      electiveOptions: COMP_DISC_ESP },
+    { id:"p8_05", name:"Teacher Development", code:"518021", credits:3, prereqs:["p7_03"], tag:"eng" },
+    { id:"p8_06", name:"Curso Electivo Disciplinar Común", code:"—", credits:3, prereqs:[], isElective:true,
+      electiveOptions: COMP_DISC_COMUN },
+  ]},
+  { id:9, label:"Periodo 9", credits:16, courses:[
+    { id:"p9_01", name:"English VIII – Academic Writing", code:"503438694", credits:3, prereqs:["p8_01"], tag:"eng" },
+    { id:"p9_02", name:"Educational Research", code:"518024", credits:3, prereqs:["p8_02"] },
+    { id:"p9_03", name:"Research Pedagogical Practice", code:"518019", credits:3, prereqs:["p8_03"], tag:"eng" },
+    { id:"p9_04", name:"Curso Electivo Disciplinar Específico", code:"—", credits:2, prereqs:["p8_04"], isElective:true,
+      electiveOptions: COMP_DISC_ESP },
+    { id:"p9_05", name:"Curso Electivo Formación Complementaria", code:"—", credits:1, prereqs:["p4_06"], isElective:true,
+      electiveOptions: COMP_COMPLEMENTARIA },
+    { id:"p9_06", name:"Curso Electivo Disciplinar Común", code:"—", credits:3, prereqs:["p8_06"], isElective:true,
+      electiveOptions: COMP_DISC_COMUN },
+  ]},
+  { id:10, label:"Periodo 10", credits:12, courses:[
+    { id:"p10_01", name:"Prácticas Educativas Mediadas por TIC", code:"517018", credits:3, prereqs:["p9_03"] },
+    { id:"p10_02", name:"Research Project", code:"503438695", credits:3, prereqs:["p9_02"] },
+    { id:"p10_03", name:"Pedagogical Practice in Online Environments", code:"518020", credits:3, prereqs:["p9_03"], tag:"eng" },
+    { id:"p10_04", name:"Opción de Grado", code:"—", credits:0, prereqs:["p9_02","p9_03"] },
+    { id:"p10_05", name:"Curso Electivo Disciplinar Específico", code:"—", credits:3, prereqs:["p9_04"], isElective:true,
+      electiveOptions: COMP_DISC_ESP },
+  ]},
+];
+
+const TOTAL_CREDITS = PERIODS.reduce((s,p)=>s+p.credits,0);
+let state = {};
+
+function loadState() {
+  try { const s=localStorage.getItem('unad_lenguas_v1'); if(s) state=JSON.parse(s); } catch(e){}
+  PERIODS.forEach(p=>p.courses.forEach(c=>{ if(!state[c.id]) state[c.id]={status:'none',nota:null,selectedOption:null}; }));
+}
+function saveState() { localStorage.setItem('unad_lenguas_v1', JSON.stringify(state)); }
+function resetProgress() {
+  if(!confirm('¿Reiniciar todo el progreso?')) return;
+  state={};
+  PERIODS.forEach(p=>p.courses.forEach(c=>{ state[c.id]={status:'none',nota:null,selectedOption:null}; }));
+  saveState(); renderAll();
+}
+function isUnlocked(course) { return course.prereqs.every(pid=>state[pid]?.status==='approved'); }
+function getMissingNames(course) {
+  return course.prereqs.filter(pid=>state[pid]?.status!=='approved')
+    .map(pid=>{ for(const p of PERIODS){ const f=p.courses.find(c=>c.id===pid); if(f) return f.name; } return pid; });
+}
+function getCreditsApproved() {
+  let t=0;
+  PERIODS.forEach(p=>p.courses.forEach(c=>{ if(state[c.id]?.status==='approved'){ const o=state[c.id].selectedOption; t+=o?o.credits:c.credits; } }));
+  return t;
+}
+
+// ==================== ARROWS ====================
+function drawArrows() {
+  const svg=document.getElementById('arrowSvg');
+  svg.querySelectorAll('path.arrow-line').forEach(e=>e.remove());
+  const wrap=document.getElementById('canvasWrap');
+  const wrapRect=wrap.getBoundingClientRect();
+  PERIODS.forEach(period=>{
+    period.courses.forEach(course=>{
+      course.prereqs.forEach(prereqId=>{
+        const fromEl=document.querySelector(`[data-id="${prereqId}"]`);
+        const toEl=document.querySelector(`[data-id="${course.id}"]`);
+        if(!fromEl||!toEl) return;
+        const fr=fromEl.getBoundingClientRect();
+        const tr=toEl.getBoundingClientRect();
+        const x1=fr.right-wrapRect.left+wrap.scrollLeft;
+        const y1=fr.top-wrapRect.top+fr.height/2;
+        const x2=tr.left-wrapRect.left+wrap.scrollLeft-2;
+        const y2=tr.top-wrapRect.top+tr.height/2;
+        const dx=(x2-x1)*0.5;
+        const isApproved=state[prereqId]?.status==='approved';
+        const color=isApproved?'var(--arrow-approved)':'var(--arrow-color)';
+        const dash=isApproved?'none':'5,3';
+        const marker=isApproved?'arrowHeadApproved':'arrowHead';
+        const opacity=isApproved?'0.65':'0.4';
+        const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+        path.setAttribute('class','arrow-line');
+        path.setAttribute('d',`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`);
+        path.setAttribute('fill','none');
+        path.setAttribute('stroke',color);
+        path.setAttribute('stroke-width','1.5');
+        path.setAttribute('stroke-dasharray',dash);
+        path.setAttribute('marker-end',`url(#${marker})`);
+        path.setAttribute('opacity',opacity);
+        svg.appendChild(path);
+      });
+    });
+  });
+  const grid=document.getElementById('grid');
+  svg.style.width=grid.scrollWidth+'px';
+  svg.style.height=grid.scrollHeight+'px';
+}
+
+// ==================== MODAL ====================
+let currentCourse=null,currentTab='approved',currentSelectedOption=null;
+function openModal(course) {
+  currentCourse=course;
+  const s=state[course.id];
+  currentTab=s.status==='inprogress'?'inprogress':'approved';
+  currentSelectedOption=s.selectedOption||null;
+  document.getElementById('modalTitle').textContent=course.name;
+  document.getElementById('notaInput').value=s.nota!==null?s.nota:'';
+  updateNotaChips(s.nota);
+  document.getElementById('btnClear').style.display=s.status!=='none'?'inline-block':'none';
+  if(course.isElective){ document.getElementById('electiveSection').style.display='block'; renderElectiveOptions(course); }
+  else document.getElementById('electiveSection').style.display='none';
+  setModalTab(currentTab);
+  document.getElementById('modalOverlay').classList.add('active');
+}
+function setModalTab(tab) {
+  currentTab=tab;
+  document.getElementById('tabApproved').className='status-tab'+(tab==='approved'?' active-approved':'');
+  document.getElementById('tabInprogress').className='status-tab'+(tab==='inprogress'?' active-inprogress':'');
+  document.getElementById('notaSection').style.display=tab==='approved'?'block':'none';
+}
+function setNota(v){ document.getElementById('notaInput').value=v; updateNotaChips(v); }
+function updateNotaChips(v){ document.querySelectorAll('.nota-chip').forEach(c=>c.classList.toggle('active',parseFloat(c.textContent)===parseFloat(v))); }
+document.getElementById('notaInput').addEventListener('input',function(){ updateNotaChips(parseFloat(this.value)); });
+function renderElectiveOptions(course) {
+  const container=document.getElementById('modalOptions');
+  container.innerHTML='';
+  course.electiveOptions.forEach(opt=>{
+    const div=document.createElement('div');
+    div.className='elective-option'+(currentSelectedOption?.code===opt.code&&currentSelectedOption?.name===opt.name?' selected':'');
+    div.innerHTML=`<div><div class="elective-option-name">${opt.name}</div></div>
+      <div class="elective-option-meta"><span class="badge badge-code">${opt.code}</span><span class="badge badge-credits">${opt.credits} cr</span></div>`;
+    div.onclick=()=>{ currentSelectedOption=opt; container.querySelectorAll('.elective-option').forEach(e=>e.classList.remove('selected')); div.classList.add('selected'); };
+    container.appendChild(div);
+  });
+}
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('active'); currentCourse=null; }
+function confirmModal(){
+  if(!currentCourse) return;
+  if(currentTab==='approved'&&currentCourse.isElective&&!currentSelectedOption){ alert('Por favor selecciona una opción.'); return; }
+  const nr=parseFloat(document.getElementById('notaInput').value);
+  const nota=(!isNaN(nr)&&nr>=0&&nr<=5)?Math.round(nr*10)/10:null;
+  state[currentCourse.id]={status:currentTab,nota:currentTab==='approved'?nota:null,selectedOption:currentCourse.isElective?currentSelectedOption:null};
+  saveState(); closeModal(); renderAll();
+}
+function clearCourse(){
+  if(!currentCourse) return;
+  state[currentCourse.id]={status:'none',nota:null,selectedOption:null};
+  saveState(); closeModal(); renderAll();
+}
+document.getElementById('modalOverlay').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
+
+// ==================== RENDER ====================
+function renderAll() {
+  const grid=document.getElementById('grid');
+  grid.innerHTML='';
+  PERIODS.forEach(period=>{
+    const col=document.createElement('div');
+    col.className='period-col';
+    const hdr=document.createElement('div');
+    hdr.className='period-header';
+    hdr.innerHTML=`<span>${period.label}</span><span class="period-credits">${period.credits} cr</span>`;
+    col.appendChild(hdr);
+    const body=document.createElement('div');
+    body.className='period-body';
+    period.courses.forEach(course=>{
+      const s=state[course.id];
+      const status=s.status;
+      const unlocked=isUnlocked(course);
+      const isElective=!!course.isElective;
+      const card=document.createElement('div');
+      let css='available';
+      if(status==='approved') css='approved';
+      else if(status==='inprogress') css='inprogress';
+      else if(!unlocked) css='locked';
+      else if(isElective) css='elective';
+      card.className=`course-card ${css}`;
+      card.setAttribute('data-id',course.id);
+      const dn=s.selectedOption?s.selectedOption.name:course.name;
+      const dc=s.selectedOption?s.selectedOption.code:course.code;
+      const dr=s.selectedOption?s.selectedOption.credits:course.credits;
+      let icon='';
+      if(status==='approved') icon='✓';
+      else if(status==='inprogress') icon='⏳';
+      else if(!unlocked) icon='🔒';
+      else if(isElective) icon='◆';
+      let extra='';
+      if(status==='approved'&&s.nota!==null) extra=`<span class="badge badge-nota">★ ${s.nota.toFixed(1)}</span>`;
+      if(status==='inprogress') extra=`<span class="badge badge-cursando">En curso</span>`;
+      const engBadge=(course.tag==='eng')?`<span class="badge badge-eng">🇬🇧 EN</span>`:'';
+      card.innerHTML=`
+        <div class="status-icon">${icon}</div>
+        <div class="course-name">${dn}</div>
+        <div class="course-meta">
+          <span class="badge badge-code">${dc}</span>
+          <span class="badge badge-credits">${dr} cr</span>
+          ${engBadge}${extra}
+        </div>
+        ${!unlocked&&status==='none'?`<div class="tooltip">🔒 Requiere:<br>• ${getMissingNames(course).join('<br>• ')}</div>`:''}
+      `;
+      if(unlocked||status!=='none') card.onclick=()=>openModal(course);
+      body.appendChild(card);
+    });
+    col.appendChild(body);
+    grid.appendChild(col);
+  });
+  const approved=getCreditsApproved();
+  const pct=Math.round((approved/TOTAL_CREDITS)*100);
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('progressText').textContent=`${approved} / ${TOTAL_CREDITS} créditos (${pct}%)`;
+  requestAnimationFrame(()=>requestAnimationFrame(drawArrows));
+}
+
+document.querySelector('.main').addEventListener('scroll', drawArrows);
+window.addEventListener('resize', ()=>renderAll());
+loadState();
+renderAll();
+</script>
+</body>
+</html>
