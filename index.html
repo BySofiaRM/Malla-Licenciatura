@@ -327,6 +327,12 @@
       <div id="electiveSection" style="display:none;">
         <div class="modal-divider"></div>
         <div class="modal-section-title">Selecciona la materia cursada</div>
+        <div id="creditCounter" style="display:none; margin-bottom:12px; padding:10px 14px; border-radius:8px; background:#fff0f8; border:1.5px solid #f0b8d8; font-size:0.8rem; color:#a04070;">
+          <span id="creditCounterText">0 / 3 créditos seleccionados</span>
+          <div id="creditBar" style="margin-top:6px; height:5px; background:#f7d6e8; border-radius:3px; overflow:hidden;">
+            <div id="creditBarFill" style="height:100%; background:#d4608a; border-radius:3px; transition:width 0.3s; width:0%"></div>
+          </div>
+        </div>
         <div id="modalOptions"></div>
       </div>
       <div class="modal-actions">
@@ -434,7 +440,9 @@ const PERIODS = [
     { id:"p4_03", name:"Didáctica", code:"517020", credits:3, prereqs:["p3_02"] },
     { id:"p4_04", name:"English Phonetics", code:"518014", credits:3, prereqs:["p3_01"], tag:"eng" },
     { id:"p4_05", name:"Ética de la Profesión Docente", code:"520025", credits:3, prereqs:[] },
-    { id:"p4_06", name:"Curso Electivo Formación Complementaria", code:"—", credits:1, prereqs:[], isElective:true,
+    { id:"p4_06", name:"Curso Electivo Formación Complementaria I", code:"—", credits:1, prereqs:[], isElective:true,
+      electiveOptions: COMP_COMPLEMENTARIA },
+    { id:"p4_07", name:"Curso Electivo Formación Complementaria II", code:"—", credits:1, prereqs:[], isElective:true,
       electiveOptions: COMP_COMPLEMENTARIA },
   ]},
   { id:5, label:"Periodo 5", credits:18, courses:[
@@ -481,7 +489,7 @@ const PERIODS = [
     { id:"p9_03", name:"Research Pedagogical Practice", code:"518019", credits:3, prereqs:["p8_03"], tag:"eng" },
     { id:"p9_04", name:"Curso Electivo Disciplinar Específico", code:"—", credits:2, prereqs:["p8_04"], isElective:true,
       electiveOptions: COMP_DISC_ESP },
-    { id:"p9_05", name:"Curso Electivo Formación Complementaria", code:"—", credits:1, prereqs:["p4_06"], isElective:true,
+    { id:"p9_05", name:"Curso Electivo Formación Complementaria", code:"—", credits:1, prereqs:["p4_06","p4_07"], isElective:true,
       electiveOptions: COMP_COMPLEMENTARIA },
     { id:"p9_06", name:"Curso Electivo Disciplinar Común", code:"—", credits:3, prereqs:["p8_06"], isElective:true,
       electiveOptions: COMP_DISC_COMUN },
@@ -564,21 +572,46 @@ function drawArrows() {
 }
 
 // ==================== MODAL ====================
-let currentCourse=null,currentTab='approved',currentSelectedOption=null;
+let currentCourse=null, currentTab='approved', currentSelectedOption=null, currentMultiSelected=[];
+const MAX_COMP_CREDITS = 3;
+
+function isComplementaria(course){
+  return course && course.electiveOptions === COMP_COMPLEMENTARIA;
+}
+
 function openModal(course) {
   currentCourse=course;
   const s=state[course.id];
   currentTab=s.status==='inprogress'?'inprogress':'approved';
   currentSelectedOption=s.selectedOption||null;
+  currentMultiSelected = s.multiSelected ? [...s.multiSelected] : [];
+
   document.getElementById('modalTitle').textContent=course.name;
   document.getElementById('notaInput').value=s.nota!==null?s.nota:'';
   updateNotaChips(s.nota);
   document.getElementById('btnClear').style.display=s.status!=='none'?'inline-block':'none';
-  if(course.isElective){ document.getElementById('electiveSection').style.display='block'; renderElectiveOptions(course); }
-  else document.getElementById('electiveSection').style.display='none';
+
+  const creditCounter = document.getElementById('creditCounter');
+  if(course.isElective){
+    document.getElementById('electiveSection').style.display='block';
+    if(isComplementaria(course)){
+      creditCounter.style.display='block';
+      // restore saved multi selections
+      if(s.multiSelected && s.multiSelected.length>0) currentMultiSelected=[...s.multiSelected];
+      else currentMultiSelected=[];
+      renderComplementariaOptions(course);
+    } else {
+      creditCounter.style.display='none';
+      renderElectiveOptions(course);
+    }
+  } else {
+    document.getElementById('electiveSection').style.display='none';
+    creditCounter.style.display='none';
+  }
   setModalTab(currentTab);
   document.getElementById('modalOverlay').classList.add('active');
 }
+
 function setModalTab(tab) {
   currentTab=tab;
   document.getElementById('tabApproved').className='status-tab'+(tab==='approved'?' active-approved':'');
@@ -588,6 +621,48 @@ function setModalTab(tab) {
 function setNota(v){ document.getElementById('notaInput').value=v; updateNotaChips(v); }
 function updateNotaChips(v){ document.querySelectorAll('.nota-chip').forEach(c=>c.classList.toggle('active',parseFloat(c.textContent)===parseFloat(v))); }
 document.getElementById('notaInput').addEventListener('input',function(){ updateNotaChips(parseFloat(this.value)); });
+
+function getTotalMultiCredits(){
+  return currentMultiSelected.reduce((s,o)=>s+o.credits,0);
+}
+
+function updateCreditCounter(){
+  const total=getTotalMultiCredits();
+  const pct=Math.min(100,Math.round((total/MAX_COMP_CREDITS)*100));
+  const over=total>MAX_COMP_CREDITS;
+  document.getElementById('creditCounterText').textContent=`${total} / ${MAX_COMP_CREDITS} créditos seleccionados${over?' ⚠️ excede el límite':''}`;
+  document.getElementById('creditBarFill').style.width=pct+'%';
+  document.getElementById('creditBarFill').style.background=over?'#e05050':'#d4608a';
+  document.getElementById('creditCounter').style.borderColor=over?'#e08080':'#f0b8d8';
+}
+
+function renderComplementariaOptions(course){
+  const container=document.getElementById('modalOptions');
+  container.innerHTML=`<p style="font-size:0.74rem;color:var(--muted);margin-bottom:10px;">Selecciona una o varias materias. El total de créditos puede variar según lo que hayas cursado.</p>`;
+  course.electiveOptions.forEach(opt=>{
+    const isSelected=currentMultiSelected.some(o=>o.name===opt.name);
+    const div=document.createElement('div');
+    div.className='elective-option'+(isSelected?' selected':'');
+    div.innerHTML=`
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="width:16px;height:16px;border-radius:4px;border:1.5px solid ${isSelected?'#d4608a':'#e0b0c8'};background:${isSelected?'#d4608a':'#fff'};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          ${isSelected?'<svg width="10" height="8" viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}
+        </div>
+        <div class="elective-option-name">${opt.name}</div>
+      </div>
+      <div class="elective-option-meta"><span class="badge badge-code">${opt.code}</span><span class="badge badge-credits">${opt.credits} cr</span></div>`;
+    div.onclick=()=>{
+      const idx=currentMultiSelected.findIndex(o=>o.name===opt.name);
+      if(idx>=0) currentMultiSelected.splice(idx,1);
+      else currentMultiSelected.push(opt);
+      updateCreditCounter();
+      renderComplementariaOptions(course);
+    };
+    container.appendChild(div);
+  });
+  updateCreditCounter();
+}
+
 function renderElectiveOptions(course) {
   const container=document.getElementById('modalOptions');
   container.innerHTML='';
@@ -600,18 +675,51 @@ function renderElectiveOptions(course) {
     container.appendChild(div);
   });
 }
+
 function closeModal(){ document.getElementById('modalOverlay').classList.remove('active'); currentCourse=null; }
+
 function confirmModal(){
   if(!currentCourse) return;
-  if(currentTab==='approved'&&currentCourse.isElective&&!currentSelectedOption){ alert('Por favor selecciona una opción.'); return; }
+  const comp = isComplementaria(currentCourse);
+  if(currentTab==='approved'){
+    if(comp){
+      if(currentMultiSelected.length===0){ alert('Por favor selecciona al menos una materia.'); return; }
+    } else if(currentCourse.isElective && !currentSelectedOption){
+      alert('Por favor selecciona una opción.'); return;
+    }
+  }
   const nr=parseFloat(document.getElementById('notaInput').value);
   const nota=(!isNaN(nr)&&nr>=0&&nr<=5)?Math.round(nr*10)/10:null;
-  state[currentCourse.id]={status:currentTab,nota:currentTab==='approved'?nota:null,selectedOption:currentCourse.isElective?currentSelectedOption:null};
+
+  if(comp){
+    const totalCr=getTotalMultiCredits();
+    // Build a display option summarizing selections
+    const displayOpt = currentMultiSelected.length>0 ? {
+      name: currentMultiSelected.map(o=>o.name).join(' + '),
+      code: currentMultiSelected.map(o=>o.code).join(', '),
+      credits: totalCr,
+      multi: true
+    } : null;
+    state[currentCourse.id]={
+      status:currentTab,
+      nota:currentTab==='approved'?nota:null,
+      selectedOption: displayOpt,
+      multiSelected: [...currentMultiSelected]
+    };
+  } else {
+    state[currentCourse.id]={
+      status:currentTab,
+      nota:currentTab==='approved'?nota:null,
+      selectedOption:currentCourse.isElective?currentSelectedOption:null,
+      multiSelected:[]
+    };
+  }
   saveState(); closeModal(); renderAll();
 }
+
 function clearCourse(){
   if(!currentCourse) return;
-  state[currentCourse.id]={status:'none',nota:null,selectedOption:null};
+  state[currentCourse.id]={status:'none',nota:null,selectedOption:null,multiSelected:[]};
   saveState(); closeModal(); renderAll();
 }
 document.getElementById('modalOverlay').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
