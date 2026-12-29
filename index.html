@@ -91,9 +91,18 @@ h2 {
 }
 
 .malla {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  display: flex;
+  flex-wrap: nowrap;
   gap: 16px;
+  overflow-x: auto;
+  padding: 15px 5px 25px;
+  align-items: flex-start;
+  scroll-behavior: smooth;
+}
+
+.semestre {
+  flex: 0 0 255px;
+  min-width: 255px;
 }
 
 .semestre {
