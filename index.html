@@ -790,5 +790,389 @@ window.addEventListener('resize', ()=>renderAll());
 loadState();
 renderAll();
 </script>
+  <!-- ACTUALIZACIÓN DE LA MALLA DE ANA SOFÍA -->
+
+<style>
+/* COLORES GENERALES */
+body {
+  background: #fff0f6;
+}
+
+.course-card.available {
+  background: #fce5f2;
+}
+
+.course-card.approved {
+  background: #f5d4e7;
+}
+
+.course-card.inprogress {
+  background: #fff0ce;
+}
+
+.course-card.elective {
+  background: #f4e7fb;
+}
+
+.course-card.locked {
+  background: #f5edf1;
+}
+
+/* PLAN PERSONAL */
+#plan-sofi {
+  padding: 25px;
+  background: linear-gradient(
+    135deg,
+    #fff0f6,
+    #f9efff,
+    #fff5fa
+  );
+  color: #632c4c;
+}
+
+#plan-sofi h2 {
+  color: #a33c78;
+  margin-bottom: 15px;
+}
+
+#plan-sofi .resumen {
+  background: white;
+  border: 2px solid #edb8d3;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+#plan-sofi .contenedor {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+}
+
+#plan-sofi .semestre {
+  background: #fff9fc;
+  border: 2px solid #edb8d3;
+  border-radius: 14px;
+  padding: 15px;
+}
+
+#plan-sofi .semestre:nth-child(2) {
+  background: #f8efff;
+}
+
+#plan-sofi .semestre:nth-child(3) {
+  background: #fff1eb;
+}
+
+#plan-sofi .semestre:nth-child(4) {
+  background: #fff0f5;
+}
+
+#plan-sofi .semestre:nth-child(5) {
+  background: #f3edff;
+}
+
+#plan-sofi h3 {
+  color: #a33c78;
+  margin-bottom: 10px;
+}
+
+#plan-sofi .materia {
+  padding: 10px;
+  margin: 7px 0;
+  border-radius: 8px;
+  border-left: 6px solid;
+  font-size: 13px;
+}
+
+#plan-sofi .materia strong {
+  display: block;
+}
+
+#plan-sofi .materia small {
+  display: block;
+  margin-top: 5px;
+}
+
+/* CAMPOS DE FORMACIÓN */
+#plan-sofi .ES {
+  background: #f9dce9;
+  border-color: #c65b94;
+}
+
+#plan-sofi .IBC {
+  background: #ffeadb;
+  border-color: #d89561;
+}
+
+#plan-sofi .EDCU {
+  background: #eee2fa;
+  border-color: #9870c6;
+}
+
+#plan-sofi .EDES {
+  background: #f8e2f6;
+  border-color: #c778b8;
+}
+
+#plan-sofi .EFC {
+  background: #ffe1e9;
+  border-color: #d76687;
+}
+
+#plan-sofi .total {
+  font-weight: bold;
+  margin-top: 12px;
+  color: #8b315e;
+}
+
+#plan-sofi .leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+#plan-sofi .leyenda span {
+  background: white;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  border: 1px solid #edb8d3;
+}
+
+#plan-sofi .aviso {
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  /* CORRECCIÓN DE CRÉDITOS */
+  const creditosCorrectos = {
+    "520027": 4,
+    "518015": 2,
+    "518003": 2,
+    "518014": 2
+  };
+
+  /* PRERREQUISITOS DEL PEI */
+  const requisitosCorrectos = {
+    "517027": ["517021"],
+    "517028": ["517027"],
+    "517023": ["517028"],
+    "518024": ["517023"],
+    "503438695": ["518024"],
+
+    "518018": ["518006"],
+    "518019": ["518018"],
+    "518020": ["518019"],
+
+    "503438693": ["503438692", "518009"],
+    "518023": ["518004", "503438692"],
+    "518021": ["518023"],
+
+    "503438694": ["518012"],
+    "517018": ["518024"]
+  };
+
+  /* ACTUALIZAR LA MALLA ORIGINAL */
+  if (typeof PERIODS !== "undefined") {
+    const materias = PERIODS.flatMap(
+      periodo => periodo.courses
+    );
+
+    materias.forEach(materia => {
+      if (
+        creditosCorrectos[materia.code] !== undefined
+      ) {
+        materia.credits =
+          creditosCorrectos[materia.code];
+      }
+
+      if (requisitosCorrectos[materia.code]) {
+        materia.prereqs =
+          requisitosCorrectos[materia.code]
+            .map(codigo =>
+              materias.find(m => m.code === codigo)
+            )
+            .filter(Boolean)
+            .map(m => m.id);
+      }
+
+      if (materia.isElective) {
+        materia.prereqs = [];
+      }
+    });
+  }
+
+  /* PLAN DE 11 SEMESTRES */
+  const plan = {
+    7: [
+      ["Educación para la Transformación Social", 3, "ES"],
+      ["Technology in Foreign Language Teaching", 3, "ES"],
+      ["English VII", 3, "ES"],
+      ["Testing and Evaluation in ELT", 3, "ES"],
+      ["Translation Techniques", 2, "EDES"]
+    ],
+
+    8: [
+      ["Escenarios Educativos Inclusivos", 3, "ES"],
+      ["Integral Pedagogical Practice", 3, "ES"],
+      ["English VIII", 3, "ES"],
+      ["Intercultural Competence in ELT", 3, "ES"],
+      ["English Composition I", 3, "EDES"]
+    ],
+
+    9: [
+      ["Investigación Educativa y Pedagógica", 3, "ES"],
+      ["Teacher Development", 3, "ES"],
+      ["English Composition II", 3, "EDES"],
+      ["Sujeto, Comunidad e Interacción Social", 3, "IBC"],
+      ["Language and Culture", 2, "EDES"]
+    ],
+
+    10: [
+      ["Educational Research", 3, "ES"],
+      ["Research Pedagogical Practice", 3, "ES"],
+      ["Diseño de Ambientes de Aprendizaje", 3, "EDCU"],
+      ["English Literature", 2, "EDES"],
+      ["Hoja de Vida", 1, "EFC"]
+    ],
+
+    11: [
+      ["Research Project", 3, "ES"],
+      ["Prácticas Educativas Mediadas por TIC", 3, "ES"],
+      ["Pedagogical Practice in Online Environments", 3, "ES"],
+      ["Modelos Pedagógicos", 3, "EDCU"]
+    ]
+  };
+
+  const seccion = document.createElement("section");
+  seccion.id = "plan-sofi";
+
+  const titulo = document.createElement("h2");
+  titulo.textContent =
+    "💗 Mi plan académico de 11 semestres";
+
+  seccion.appendChild(titulo);
+
+  const resumen = document.createElement("div");
+  resumen.className = "resumen";
+  resumen.textContent =
+    "🎓 93 créditos aprobados · " +
+    "67 créditos pendientes · " +
+    "Objetivo: terminar en 11 semestres.";
+
+  seccion.appendChild(resumen);
+
+  const leyenda = document.createElement("div");
+  leyenda.className = "leyenda";
+
+  const campos = {
+    ES: "🌸 Específico obligatorio",
+    IBC: "🍑 Interdisciplinar básico común",
+    EDCU: "💜 Disciplinar común",
+    EDES: "🩷 Disciplinar específico",
+    EFC: "🌷 Formación complementaria"
+  };
+
+  Object.values(campos).forEach(nombre => {
+    const etiqueta = document.createElement("span");
+    etiqueta.textContent = nombre;
+    leyenda.appendChild(etiqueta);
+  });
+
+  seccion.appendChild(leyenda);
+
+  const contenedor = document.createElement("div");
+  contenedor.className = "contenedor";
+
+  Object.entries(plan).forEach(([numero, cursos]) => {
+    const columna = document.createElement("article");
+    columna.className = "semestre";
+
+    const encabezado = document.createElement("h3");
+
+    encabezado.textContent =
+      "Semestre " + numero +
+      (numero === "7" ? " ✅ Ya matriculado" : "");
+
+    columna.appendChild(encabezado);
+
+    cursos.forEach(([nombre, creditos, campo]) => {
+      const tarjeta = document.createElement("div");
+      tarjeta.className = "materia " + campo;
+
+      const nombreMateria =
+        document.createElement("strong");
+
+      nombreMateria.textContent = nombre;
+
+      const detalle =
+        document.createElement("small");
+
+      detalle.textContent =
+        creditos + " créditos · " + campo;
+
+      tarjeta.appendChild(nombreMateria);
+      tarjeta.appendChild(detalle);
+      columna.appendChild(tarjeta);
+    });
+
+    const total = cursos.reduce(
+      (suma, curso) => suma + curso[1],
+      0
+    );
+
+    const totalElemento =
+      document.createElement("p");
+
+    totalElemento.className = "total";
+    totalElemento.textContent =
+      "Total: " + total + " créditos";
+
+    columna.appendChild(totalElemento);
+    contenedor.appendChild(columna);
+  });
+
+  seccion.appendChild(contenedor);
+
+  const aviso = document.createElement("p");
+  aviso.className = "aviso";
+
+  aviso.textContent =
+    "Planificación provisional basada en el PEI " +
+    "de la UNAD. Las cadenas de prerrequisitos " +
+    "se han contrastado con el documento individual. " +
+    "La oferta académica, la habilitación de cursos " +
+    "y las prácticas simultáneas requieren " +
+    "confirmación de la universidad.";
+
+  seccion.appendChild(aviso);
+
+  const zona = document.querySelector(".main");
+
+  if (zona) {
+    zona.parentNode.insertBefore(
+      seccion,
+      zona
+    );
+  } else {
+    document.body.appendChild(seccion);
+  }
+
+  if (typeof renderAll === "function") {
+    renderAll();
+  }
+})();
+</script>
+
+<!-- FIN DE LA ACTUALIZACIÓN -->
 </body>
 </html>
