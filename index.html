@@ -2,251 +2,214 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Mi Malla Curricular - Ana Sofía | UNAD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malla curricular de Ana Sofía | UNAD</title>
 
 <style>
 :root {
-  --rosa: #c75489;
-  --rosa-oscuro: #923c69;
-  --fondo: #fff0f6;
-  --texto: #512b40;
-  --borde: #ecc1d6;
+  --rosa:#c75489;
+  --oscuro:#82345b;
+  --fondo:#fff0f6;
+  --texto:#512b40;
+  --borde:#edbfd5;
 }
 
-* {
-  box-sizing: border-box;
-}
+* {box-sizing:border-box}
 
 body {
-  margin: 0;
-  background: var(--fondo);
-  color: var(--texto);
-  font-family: Arial, sans-serif;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--fondo);
+  color:var(--texto);
 }
 
 header {
-  background: linear-gradient(135deg, #b63d78, #e68cb2);
-  color: white;
-  padding: 28px 18px;
-  text-align: center;
+  background:linear-gradient(135deg,#b83f79,#e68cb2);
+  color:white;
+  padding:20px 25px;
 }
 
 header h1 {
-  margin: 0 0 12px;
-  font-size: 27px;
+  font-size:22px;
+  margin:0 0 6px;
 }
 
 header p {
-  margin: 6px;
+  font-size:12px;
+  margin:3px 0;
 }
 
-main {
-  max-width: 1600px;
-  margin: auto;
-  padding: 22px;
-}
-
-h2 {
-  color: var(--rosa-oscuro);
-}
+main {padding:20px}
 
 .resumen {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-  margin-bottom: 25px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
 }
 
 .estadistica {
-  background: white;
-  padding: 18px;
-  text-align: center;
-  border-radius: 14px;
-  border: 1px solid var(--borde);
-  box-shadow: 0 3px 10px #d889aa22;
+  background:white;
+  border:1px solid var(--borde);
+  border-radius:10px;
+  padding:12px 18px;
+  min-width:145px;
+  font-size:12px;
 }
 
 .estadistica strong {
-  display: block;
-  font-size: 28px;
-  color: var(--rosa);
-  margin-bottom: 6px;
+  display:block;
+  font-size:22px;
+  color:var(--rosa);
+}
+
+h2 {
+  font-size:17px;
+  color:var(--oscuro);
+  margin:18px 0 10px;
 }
 
 .leyenda {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin: 15px 0 24px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
 }
 
 .etiqueta {
-  padding: 8px 12px;
-  background: white;
-  border-radius: 20px;
-  border-left: 5px solid var(--color);
-  font-size: 12px;
+  background:white;
+  border-left:5px solid var(--color);
+  padding:6px 9px;
+  border-radius:6px;
+  font-size:11px;
 }
+
+/* MALLA HORIZONTAL ORIGINAL */
 
 .malla {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 16px;
-  overflow-x: auto;
-  padding: 15px 5px 25px;
-  align-items: flex-start;
-  scroll-behavior: smooth;
+  display:flex;
+  flex-wrap:nowrap;
+  gap:18px;
+  overflow-x:auto;
+  padding:18px 4px 25px;
+  align-items:flex-start;
 }
 
 .semestre {
-  flex: 0 0 255px;
-  min-width: 255px;
-}
-
-.semestre {
-  border-radius: 15px;
-  padding: 14px;
-  border: 2px solid #edbfd5;
-}
-
-.semestre:nth-child(5n+1) {
-  background: #fff0f6;
-}
-
-.semestre:nth-child(5n+2) {
-  background: #f3eaff;
-}
-
-.semestre:nth-child(5n+3) {
-  background: #fff0e7;
-}
-
-.semestre:nth-child(5n+4) {
-  background: #ffeaf2;
-}
-
-.semestre:nth-child(5n+5) {
-  background: #f0eaff;
+  flex:0 0 210px;
+  width:210px;
+  min-width:210px;
+  background:#fff8fb;
+  border:1px solid var(--borde);
+  border-radius:10px;
+  overflow:hidden;
 }
 
 .semestre h3 {
-  color: #933b6b;
-  margin: 0 0 7px;
+  margin:0;
+  padding:11px;
+  background:linear-gradient(135deg,#880e4f,#c2185b);
+  color:white;
+  font-size:14px;
 }
 
 .total {
-  font-size: 13px;
-  font-weight: bold;
-  margin-bottom: 15px;
+  font-size:11px;
+  padding:8px 10px;
+  margin:0;
+  background:#fce5f0;
+  font-weight:bold;
+}
+
+.lista {
+  padding:8px;
 }
 
 .materia {
-  background: white;
-  padding: 12px;
-  border-radius: 10px;
-  margin-bottom: 10px;
-  border-left: 6px solid var(--campo);
-  box-shadow: 0 2px 7px #9d55771c;
+  background:white;
+  padding:9px 10px;
+  margin-bottom:7px;
+  border-radius:8px;
+  border:1px solid #efd3e1;
+  border-left:5px solid var(--campo);
 }
 
 .materia h4 {
-  margin: 0 0 7px;
-  font-size: 14px;
-  line-height: 1.4;
+  font-size:12px;
+  line-height:1.3;
+  margin:0 0 5px;
 }
 
 .materia small {
-  display: block;
-  margin: 4px 0;
-  color: #75566b;
-  line-height: 1.5;
+  display:block;
+  font-size:10px;
+  margin:4px 0;
+  line-height:1.4;
 }
 
 .cadena {
-  display: inline-block;
-  background: var(--cadena);
-  padding: 5px 8px;
-  border-radius: 6px;
-  font-size: 11px;
-  margin: 6px 0;
+  display:inline-block;
+  padding:3px 6px;
+  border-radius:5px;
+  background:var(--cadena);
+  font-size:10px;
+  margin:4px 0;
 }
 
 .materia.aprobada {
-  background: #f9dce9;
+  background:#f9dce9;
+  border-color:#e7a3c2;
+  border-left-color:var(--campo);
 }
 
 .materia.cursando {
-  background: #fff1ce;
+  background:#fff1ce;
 }
 
 .materia.pendiente {
-  background: #fffafd;
+  background:#fffafd;
 }
 
 .materia select,
 .materia input {
-  width: 100%;
-  padding: 8px;
-  border: 1px solid #e5b6cf;
-  border-radius: 7px;
-  margin-top: 8px;
-  background: white;
-  color: var(--texto);
-}
-
-.materia select:focus,
-.materia input:focus,
-button:focus-visible {
-  outline: 3px solid #a24b80;
-}
-
-.acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 24px 0;
+  width:100%;
+  padding:5px;
+  margin-top:5px;
+  border:1px solid #e5b6cf;
+  border-radius:5px;
+  font-size:11px;
+  background:white;
+  color:var(--texto);
 }
 
 button {
-  background: var(--rosa);
-  color: white;
-  border: none;
-  border-radius: 9px;
-  padding: 11px 16px;
-  cursor: pointer;
-  font-weight: bold;
+  background:var(--rosa);
+  border:none;
+  color:white;
+  padding:9px 13px;
+  border-radius:7px;
+  cursor:pointer;
 }
 
-button:hover {
-  background: var(--rosa-oscuro);
+button:hover {background:var(--oscuro)}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline:3px solid #82345b;
 }
 
-.aviso {
-  background: white;
-  padding: 18px;
-  border-left: 5px solid var(--rosa);
-  border-radius: 10px;
-  line-height: 1.7;
-  font-size: 13px;
+.acciones {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px;
 }
 
 footer {
-  text-align: center;
-  padding: 25px;
-  color: #98677f;
-  font-size: 12px;
-}
-
-@media(max-width:600px) {
-  header h1 {
-    font-size: 21px;
-  }
-
-  main {
-    padding: 12px;
-  }
+  text-align:center;
+  font-size:11px;
+  color:#98677f;
+  padding:22px;
 }
 </style>
 </head>
@@ -267,17 +230,14 @@ footer {
     <strong>160</strong>
     Créditos del programa
   </div>
-
   <div class="estadistica">
     <strong id="aprobados">93</strong>
     Créditos aprobados
   </div>
-
   <div class="estadistica">
     <strong id="pendientes">67</strong>
     Créditos pendientes
   </div>
-
   <div class="estadistica">
     <strong id="porcentaje">58.13%</strong>
     Avance académico
@@ -298,47 +258,17 @@ footer {
     💾 Exportar notas
   </button>
 
-  <button type="button" onclick="document.getElementById('importar').click()">
+  <button type="button"
+    onclick="document.getElementById('importar').click()">
     📂 Importar notas
   </button>
 
-  <input
-    type="file"
-    id="importar"
-    accept=".json"
-    hidden
-    onchange="importarProgreso(event)"
-  >
+  <input type="file" id="importar" accept=".json"
+    hidden onchange="importarProgreso(event)">
 
   <button type="button" onclick="reiniciar()">
     ↺ Restablecer datos iniciales
   </button>
-</div>
-
-<div class="aviso">
-  <strong>📚 Información importante</strong><br>
-
-  Esta malla es una planificación académica personalizada.
-
-  Las asignaturas aprobadas y sus notas se han registrado
-  utilizando la información de tu Plan de Estudios Individual.
-
-  Los semestres 7 al 11 corresponden a tu propuesta de
-  finalización de estudios.
-
-  <br><br>
-
-  La oferta académica, los bloqueos administrativos y la
-  posibilidad de cursar prácticas simultáneamente deben
-  confirmarse con la UNAD.
-
-  <br><br>
-
-  <strong>⚠️ Prerrequisitos:</strong>
-  El PEI identifica Technology in Foreign Language Teaching
-  como prerrequisito de Integral Pedagogical Practice.
-  La posible exigencia adicional de Intercultural Competence
-  debe confirmarse con la universidad.
 </div>
 
 </main>
@@ -350,595 +280,350 @@ footer {
 <script>
 "use strict";
 
-/* =====================================
-   CAMPOS DE FORMACIÓN
-===================================== */
+/* CAMPOS */
 
 const CAMPOS = {
-  BA: ["Básico", "#d77d9e"],
-  ES: ["Específico obligatorio", "#c75489"],
-  IBC: ["Interdisciplinar básico común", "#d89b63"],
-  EDCU: ["Disciplinar común", "#9972c6"],
-  EDES: ["Disciplinar específico", "#d67bb2"],
-  EFC: ["Formación complementaria", "#d56b86"],
-  RG: ["Requisito de grado", "#a58dbb"]
+  BA:["Básico","#d77d9e"],
+  ES:["Específico obligatorio","#c75489"],
+  IBC:["Interdisciplinar básico común","#d89b63"],
+  EDCU:["Disciplinar común","#9972c6"],
+  EDES:["Disciplinar específico","#d67bb2"],
+  EFC:["Formación complementaria","#d56b86"]
 };
 
-/* =====================================
-   CADENAS
-===================================== */
+/* CADENAS */
 
 const CADENAS = {
-  ingles: ["Inglés", "#f9d8e8"],
-  investigacion: ["Investigación", "#f6d5eb"],
-  practica: ["Prácticas pedagógicas", "#e7dcff"],
-  evaluacion: ["Evaluación", "#ffe5c9"],
-  intercultural: ["Intercultural", "#f6c9db"],
-  electiva: ["Electivas", "#eee0f6"],
-  general: ["Formación general", "#f7e6ed"]
+  ingles:["Inglés","#f9d8e8"],
+  investigacion:["Investigación","#f6d5eb"],
+  practica:["Prácticas pedagógicas","#e7dcff"],
+  evaluacion:["Evaluación","#ffe5c9"],
+  intercultural:["Intercultural","#f6c9db"],
+  electiva:["Electivas","#eee0f6"],
+  general:["Formación general","#f7e6ed"]
 };
 
-/* =====================================
-   FUNCIÓN PARA CREAR ASIGNATURAS
-===================================== */
-
-function curso(
-  codigo,
-  nombre,
-  creditos,
-  campo,
-  cadena,
-  nota = null,
-  estado = "pendiente"
-) {
-  return {
-    codigo,
-    nombre,
-    creditos,
-    campo,
-    cadena,
-    nota,
-    estado
-  };
+function curso(codigo,nombre,creditos,campo,cadena,nota=null,estado="pendiente"){
+  return {codigo,nombre,creditos,campo,cadena,nota,estado};
 }
 
-/* =====================================
-   PLAN COMPLETO
-===================================== */
+/* LOS 11 SEMESTRES */
 
 const PLAN = {
-
-/* SEMESTRE 1 */
-
-1: [
-  curso("503438689", "Elementary English", 3, "ES", "ingles", 5.0, "aprobada"),
-  curso("503438688", "Introducción a la Licenciatura", 3, "ES", "general", 5.0, "aprobada"),
-  curso("80017", "Cátedra Unadista", 3, "BA", "general", 5.0, "aprobada"),
-  curso("40003", "Competencias Comunicativas", 3, "BA", "general", 5.0, "aprobada"),
-  curso("40002", "Ética y Ciudadanía", 3, "BA", "general", 4.7, "aprobada")
+1:[
+curso("503438689","Elementary English",3,"ES","ingles",5,"aprobada"),
+curso("503438688","Introducción a la Licenciatura",3,"ES","general",5,"aprobada"),
+curso("80017","Cátedra Unadista",3,"BA","general",5,"aprobada"),
+curso("40003","Competencias Comunicativas",3,"BA","general",5,"aprobada"),
+curso("40002","Ética y Ciudadanía",3,"BA","general",4.7,"aprobada")
 ],
-
-/* SEMESTRE 2 */
-
-2: [
-  curso("518002", "English I", 3, "ES", "ingles", 4.9, "aprobada"),
-  curso("520027", "Epistemología e Historia de la Pedagogía", 4, "ES", "general", 5.0, "aprobada"),
-  curso("517031", "Matemáticas para la Resolución de Problemas", 3, "ES", "general", 4.7, "aprobada"),
-  curso("200611", "Pensamiento Lógico y Matemático", 3, "BA", "general", 4.8, "aprobada"),
-  curso("200610", "Herramientas Digitales para la Gestión del Conocimiento", 3, "BA", "general", 5.0, "aprobada")
+2:[
+curso("518002","English I",3,"ES","ingles",4.9,"aprobada"),
+curso("520027","Epistemología e Historia de la Pedagogía",4,"ES","general",5,"aprobada"),
+curso("517031","Matemáticas para la Resolución de Problemas",3,"ES","general",4.7,"aprobada"),
+curso("200611","Pensamiento Lógico y Matemático",3,"BA","general",4.8,"aprobada"),
+curso("200610","Herramientas Digitales para la Gestión del Conocimiento",3,"BA","general",5,"aprobada")
 ],
-
-/* SEMESTRE 3 */
-
-3: [
-  curso("518007", "English II", 3, "ES", "ingles", 4.6, "aprobada"),
-  curso("517022", "Teorías del Aprendizaje", 3, "ES", "general", 5.0, "aprobada"),
-  curso("150001", "Fundamentos y Generalidades de la Investigación", 3, "BA", "investigacion", 4.9, "aprobada"),
-  curso("503438691", "Introduction to Linguistics", 3, "ES", "ingles", 4.8, "aprobada"),
-  curso("518015", "Foreign Language Acquisition and Learning", 2, "ES", "ingles", 4.4, "aprobada"),
-  curso("518003", "Lengua Materna", 2, "ES", "general", 4.4, "aprobada")
+3:[
+curso("518007","English II",3,"ES","ingles",4.6,"aprobada"),
+curso("517022","Teorías del Aprendizaje",3,"ES","general",5,"aprobada"),
+curso("150001","Fundamentos y Generalidades de la Investigación",3,"BA","investigacion",4.9,"aprobada"),
+curso("503438691","Introduction to Linguistics",3,"ES","ingles",4.8,"aprobada"),
+curso("518015","Foreign Language Acquisition and Learning",2,"ES","ingles",4.4,"aprobada"),
+curso("518003","Lengua Materna",2,"ES","general",4.4,"aprobada")
 ],
-
-/* SEMESTRE 4 */
-
-4: [
-  curso("518008", "English III", 3, "ES", "ingles", 4.8, "aprobada"),
-  curso("520026", "Evaluación", 3, "ES", "evaluacion", 4.8, "aprobada"),
-  curso("517020", "Didáctica", 3, "ES", "practica", 4.6, "aprobada"),
-  curso("518014", "English Phonetics", 2, "ES", "ingles", 4.8, "aprobada"),
-  curso("520025", "Ética de la Profesión Docente", 3, "ES", "general", 4.9, "aprobada"),
-  curso("80005", "Guitarra", 1, "EFC", "electiva", 4.6, "aprobada"),
-  curso("80007", "Protocolo", 1, "EFC", "electiva", 4.7, "aprobada")
+4:[
+curso("518008","English III",3,"ES","ingles",4.8,"aprobada"),
+curso("520026","Evaluación",3,"ES","evaluacion",4.8,"aprobada"),
+curso("517020","Didáctica",3,"ES","practica",4.6,"aprobada"),
+curso("518014","English Phonetics",2,"ES","ingles",4.8,"aprobada"),
+curso("520025","Ética de la Profesión Docente",3,"ES","general",4.9,"aprobada"),
+curso("80005","Guitarra",1,"EFC","electiva",4.6,"aprobada"),
+curso("80007","Protocolo",1,"EFC","electiva",4.7,"aprobada")
 ],
-
-/* SEMESTRE 5 */
-
-5: [
-  curso("518009", "English IV", 3, "ES", "ingles", 4.5, "aprobada"),
-  curso("517021", "Enfoques Curriculares", 3, "ES", "practica", 5.0, "aprobada"),
-  curso("518005", "Methodology in Foreign Language Teaching", 3, "ES", "ingles", 4.6, "aprobada"),
-  curso("503438690", "Didactics of English", 3, "ES", "ingles", 4.9, "aprobada"),
-  curso("500001", "Administración y Gestión Educativa", 3, "ES", "general", 4.7, "aprobada"),
-  curso("112001", "Fundamentos en Gestión Integral", 3, "IBC", "electiva", 4.9, "aprobada")
+5:[
+curso("518009","English IV",3,"ES","ingles",4.5,"aprobada"),
+curso("517021","Enfoques Curriculares",3,"ES","practica",5,"aprobada"),
+curso("518005","Methodology in Foreign Language Teaching",3,"ES","ingles",4.6,"aprobada"),
+curso("503438690","Didactics of English",3,"ES","ingles",4.9,"aprobada"),
+curso("500001","Administración y Gestión Educativa",3,"ES","general",4.7,"aprobada"),
+curso("112001","Fundamentos en Gestión Integral",3,"IBC","electiva",4.9,"aprobada")
 ],
-
-/* SEMESTRE 6 */
-
-6: [
-  curso("518010", "English V", 3, "ES", "ingles", 4.3, "aprobada"),
-  curso("518004", "Teaching English to Children, Adolescents and Adults", 3, "ES", "ingles", 4.9, "aprobada"),
-  curso("503438692", "Materials Design in EFL", 3, "ES", "ingles", 4.4, "aprobada"),
-  curso("518011", "English VI", 3, "ES", "ingles", 4.5, "aprobada")
+6:[
+curso("518010","English V",3,"ES","ingles",4.3,"aprobada"),
+curso("518004","Teaching English to Children, Adolescents and Adults",3,"ES","ingles",4.9,"aprobada"),
+curso("503438692","Materials Design in EFL",3,"ES","ingles",4.4,"aprobada"),
+curso("518011","English VI",3,"ES","ingles",4.5,"aprobada")
 ],
-
-/* SEMESTRE 7: YA MATRICULADO */
-
-7: [
-  curso("517027", "Educación para la Transformación Social", 3, "ES", "investigacion", null, "cursando"),
-  curso("518006", "Technology in Foreign Language Teaching", 3, "ES", "practica", null, "cursando"),
-  curso("518012", "English VII: English Conversation", 3, "ES", "ingles", null, "cursando"),
-  curso("518023", "Testing and Evaluation in ELT", 3, "ES", "evaluacion", null, "cursando"),
-  curso("551037", "Translation Techniques", 2, "EDES", "electiva", null, "cursando")
+7:[
+curso("517027","Educación para la Transformación Social",3,"ES","investigacion",null,"cursando"),
+curso("518006","Technology in Foreign Language Teaching",3,"ES","practica",null,"cursando"),
+curso("518012","English VII: English Conversation",3,"ES","ingles",null,"cursando"),
+curso("518023","Testing and Evaluation in ELT",3,"ES","evaluacion",null,"cursando"),
+curso("551037","Translation Techniques",2,"EDES","electiva",null,"cursando")
 ],
-
-/* SEMESTRE 8 */
-
-8: [
-  curso("517028", "Escenarios Educativos Inclusivos", 3, "ES", "investigacion"),
-  curso("518018", "Integral Pedagogical Practice", 3, "ES", "practica"),
-  curso("503438694", "English VIII: Academic Writing", 3, "ES", "ingles"),
-  curso("503438693", "Intercultural Competence in ELT", 3, "ES", "intercultural"),
-  curso("450073", "English Composition I", 3, "EDES", "electiva")
+8:[
+curso("517028","Escenarios Educativos Inclusivos",3,"ES","investigacion"),
+curso("518018","Integral Pedagogical Practice",3,"ES","practica"),
+curso("503438694","English VIII: Academic Writing",3,"ES","ingles"),
+curso("503438693","Intercultural Competence in ELT",3,"ES","intercultural"),
+curso("450073","English Composition I",3,"EDES","electiva")
 ],
-
-/* SEMESTRE 9 */
-
-9: [
-  curso("517023", "Investigación Educativa y Pedagógica", 3, "ES", "investigacion"),
-  curso("518021", "Teacher Development", 3, "ES", "evaluacion"),
-  curso("450058", "English Composition II", 3, "EDES", "electiva"),
-  curso("40005", "Sujeto, Comunidad e Interacción Social", 3, "IBC", "electiva"),
-  curso("551036", "Language and Culture", 2, "EDES", "electiva")
+9:[
+curso("517023","Investigación Educativa y Pedagógica",3,"ES","investigacion"),
+curso("518021","Teacher Development",3,"ES","evaluacion"),
+curso("450058","English Composition II",3,"EDES","electiva"),
+curso("40005","Sujeto, Comunidad e Interacción Social",3,"IBC","electiva"),
+curso("551036","Language and Culture",2,"EDES","electiva")
 ],
-
-/* SEMESTRE 10 */
-
-10: [
-  curso("518024", "Educational Research", 3, "ES", "investigacion"),
-  curso("518019", "Research Pedagogical Practice", 3, "ES", "practica"),
-  curso("50003", "Diseño de Ambientes de Aprendizaje", 3, "EDCU", "electiva"),
-  curso("551029", "English Literature", 2, "EDES", "electiva"),
-  curso("300040", "Hoja de Vida", 1, "EFC", "electiva")
+10:[
+curso("518024","Educational Research",3,"ES","investigacion"),
+curso("518019","Research Pedagogical Practice",3,"ES","practica"),
+curso("50003","Diseño de Ambientes de Aprendizaje",3,"EDCU","electiva"),
+curso("551029","English Literature",2,"EDES","electiva"),
+curso("300040","Hoja de Vida",1,"EFC","electiva")
 ],
-
-/* SEMESTRE 11 */
-
-11: [
-  curso("503438695", "Research Project", 3, "ES", "investigacion"),
-  curso("517018", "Prácticas Educativas Mediadas por TIC", 3, "ES", "investigacion"),
-  curso("518020", "Pedagogical Practice in Online Environments", 3, "ES", "practica"),
-  curso("518025", "Modelos Pedagógicos", 3, "EDCU", "electiva")
+11:[
+curso("503438695","Research Project",3,"ES","investigacion"),
+curso("517018","Prácticas Educativas Mediadas por TIC",3,"ES","investigacion"),
+curso("518020","Pedagogical Practice in Online Environments",3,"ES","practica"),
+curso("518025","Modelos Pedagógicos",3,"EDCU","electiva")
 ]
-
 };
 
-/* =====================================
-   REQUISITO DE GRADO
-===================================== */
-
-const REQUISITOS_GRADO = {
-  "700004": {
-    nombre: "Prestación del Servicio Social Unadista",
-    estado: "Cumplido"
-  }
-};
-
-/* =====================================
-   PRERREQUISITOS DEL PEI
-===================================== */
+/* PRERREQUISITOS */
 
 const PRERREQUISITOS = {
-  "517027": ["517021"],
-  "517028": ["517027"],
-  "517023": ["517028"],
-  "518024": ["517023"],
-  "503438695": ["518024"],
-
-  "518018": ["518006"],
-  "518019": ["518018"],
-  "518020": ["518019"],
-
-  "518023": ["518004", "503438692"],
-  "518021": ["518023"],
-
-  "503438693": ["503438692", "518009"],
-  "503438694": ["518012"],
-  "517018": ["518024"]
+"517027":["517021"],
+"517028":["517027"],
+"517023":["517028"],
+"518024":["517023"],
+"503438695":["518024"],
+"518018":["518006"],
+"518019":["518018"],
+"518020":["518019"],
+"518023":["518004","503438692"],
+"518021":["518023"],
+"503438693":["503438692","518009"],
+"503438694":["518012"],
+"517018":["518024"]
 };
 
-/* =====================================
-   ALMACENAMIENTO
-===================================== */
+const CLAVE="malla_sofi_compacta_v1";
+let progreso={};
 
-const CLAVE = "malla_sofi_completa_v1";
-
-let progreso = {};
-
-function materiasCompletas() {
+function todas(){
   return Object.values(PLAN).flat();
 }
 
-function cargar() {
+function cargar(){
   try {
-    progreso = JSON.parse(
-      localStorage.getItem(CLAVE) || "{}"
-    );
+    progreso=JSON.parse(localStorage.getItem(CLAVE)||"{}");
   } catch {
-    progreso = {};
+    progreso={};
   }
-
-  materiasCompletas().forEach(materia => {
-    if (!progreso[materia.codigo]) {
-      progreso[materia.codigo] = {
-        estado: materia.estado,
-        nota: materia.nota
-      };
+  todas().forEach(m=>{
+    if(!progreso[m.codigo]){
+      progreso[m.codigo]={estado:m.estado,nota:m.nota};
     }
   });
 }
 
-function guardar() {
-  localStorage.setItem(
-    CLAVE,
-    JSON.stringify(progreso)
-  );
+function guardar(){
+  localStorage.setItem(CLAVE,JSON.stringify(progreso));
 }
 
-function estado(codigo) {
-  return progreso[codigo]?.estado || "pendiente";
-}
-
-/* =====================================
-   RESUMEN
-===================================== */
-
-function actualizarResumen() {
-  let aprobados = 0;
-
-  materiasCompletas().forEach(materia => {
-    if (estado(materia.codigo) === "aprobada") {
-      aprobados += materia.creditos;
+function actualizarResumen(){
+  let aprobados=0;
+  todas().forEach(m=>{
+    if(progreso[m.codigo]?.estado==="aprobada"){
+      aprobados+=m.creditos;
     }
   });
 
-  const pendientes = Math.max(0, 160 - aprobados);
-
-  document.getElementById("aprobados")
-    .textContent = aprobados;
-
-  document.getElementById("pendientes")
-    .textContent = pendientes;
-
-  document.getElementById("porcentaje")
-    .textContent =
-      (aprobados / 160 * 100).toFixed(2) + "%";
+  document.getElementById("aprobados").textContent=aprobados;
+  document.getElementById("pendientes").textContent=Math.max(0,160-aprobados);
+  document.getElementById("porcentaje").textContent=
+    (aprobados/160*100).toFixed(2)+"%";
 }
 
-/* =====================================
-   LEYENDAS
-===================================== */
-
-function crearLeyendas() {
-  const campos = document.getElementById(
-    "leyendaCampos"
-  );
-
-  Object.entries(CAMPOS).forEach(([codigo, datos]) => {
-    const etiqueta = document.createElement("span");
-
-    etiqueta.className = "etiqueta";
-    etiqueta.style.setProperty("--color", datos[1]);
-
-    etiqueta.textContent =
-      codigo + " · " + datos[0];
-
-    campos.appendChild(etiqueta);
+function leyendas(){
+  const a=document.getElementById("leyendaCampos");
+  Object.entries(CAMPOS).forEach(([codigo,d])=>{
+    const e=document.createElement("span");
+    e.className="etiqueta";
+    e.style.setProperty("--color",d[1]);
+    e.textContent=codigo+" · "+d[0];
+    a.appendChild(e);
   });
 
-  const cadenas = document.getElementById(
-    "leyendaCadenas"
-  );
-
-  Object.values(CADENAS).forEach(datos => {
-    const etiqueta = document.createElement("span");
-
-    etiqueta.className = "etiqueta";
-    etiqueta.style.setProperty("--color", datos[1]);
-
-    etiqueta.textContent = datos[0];
-
-    cadenas.appendChild(etiqueta);
+  const b=document.getElementById("leyendaCadenas");
+  Object.values(CADENAS).forEach(d=>{
+    const e=document.createElement("span");
+    e.className="etiqueta";
+    e.style.setProperty("--color",d[1]);
+    e.textContent=d[0];
+    b.appendChild(e);
   });
 }
 
-/* =====================================
-   DIBUJAR MALLA
-===================================== */
+function dibujar(){
+  const cont=document.getElementById("malla");
+  cont.innerHTML="";
 
-function dibujarMalla() {
-  const contenedor = document.getElementById("malla");
+  Object.entries(PLAN).forEach(([numero,materias])=>{
+    const col=document.createElement("section");
+    col.className="semestre";
 
-  contenedor.innerHTML = "";
+    const titulo=document.createElement("h3");
+    titulo.textContent="Semestre "+numero+
+      (numero==="7"?" · Matriculado":"");
+    col.appendChild(titulo);
 
-  Object.entries(PLAN).forEach(([numero, materias]) => {
-    const columna = document.createElement("section");
+    const total=materias.reduce((s,m)=>s+m.creditos,0);
+    const t=document.createElement("p");
+    t.className="total";
+    t.textContent=total+" créditos";
+    col.appendChild(t);
 
-    columna.className = "semestre";
+    const lista=document.createElement("div");
+    lista.className="lista";
 
-    const titulo = document.createElement("h3");
+    materias.forEach(m=>{
+      const datos=progreso[m.codigo];
+      const tarjeta=document.createElement("article");
+      tarjeta.className="materia "+datos.estado;
+      tarjeta.style.setProperty("--campo",CAMPOS[m.campo][1]);
 
-    titulo.textContent =
-      "Semestre " + numero +
-      (numero === "7" ? " · Ya matriculado" : "");
-
-    columna.appendChild(titulo);
-
-    const total = materias.reduce(
-      (suma, materia) => suma + materia.creditos,
-      0
-    );
-
-    const totalElemento = document.createElement("p");
-
-    totalElemento.className = "total";
-    totalElemento.textContent =
-      "Total: " + total + " créditos";
-
-    columna.appendChild(totalElemento);
-
-    materias.forEach(materia => {
-      const datos = progreso[materia.codigo];
-
-      const tarjeta = document.createElement("article");
-
-      tarjeta.className =
-        "materia " + datos.estado;
-
-      tarjeta.style.setProperty(
-        "--campo",
-        CAMPOS[materia.campo][1]
-      );
-
-      const nombre = document.createElement("h4");
-      nombre.textContent = materia.nombre;
-
+      const nombre=document.createElement("h4");
+      nombre.textContent=m.nombre;
       tarjeta.appendChild(nombre);
 
-      const informacion = document.createElement("small");
+      const info=document.createElement("small");
+      info.textContent=m.codigo+" · "+m.creditos+" cr · "+m.campo;
+      tarjeta.appendChild(info);
 
-      informacion.textContent =
-        materia.codigo +
-        " · " +
-        materia.creditos +
-        " créditos · " +
-        materia.campo;
-
-      tarjeta.appendChild(informacion);
-
-      const cadena = document.createElement("span");
-
-      cadena.className = "cadena";
-      cadena.style.setProperty(
-        "--cadena",
-        CADENAS[materia.cadena][1]
-      );
-
-      cadena.textContent =
-        CADENAS[materia.cadena][0];
-
+      const cadena=document.createElement("span");
+      cadena.className="cadena";
+      cadena.style.setProperty("--cadena",CADENAS[m.cadena][1]);
+      cadena.textContent=CADENAS[m.cadena][0];
       tarjeta.appendChild(cadena);
 
-      const requisitos =
-        PRERREQUISITOS[materia.codigo] || [];
-
-      if (requisitos.length > 0) {
-        const detalle = document.createElement("small");
-
-        detalle.textContent =
-          "Prerrequisitos: " +
-          requisitos.join(", ");
-
-        tarjeta.appendChild(detalle);
+      const req=PRERREQUISITOS[m.codigo]||[];
+      if(req.length){
+        const r=document.createElement("small");
+        r.textContent="Requisitos: "+req.join(", ");
+        tarjeta.appendChild(r);
       }
 
-      const selector = document.createElement("select");
-
+      const selector=document.createElement("select");
+      selector.setAttribute("aria-label","Estado de "+m.nombre);
       [
-        ["pendiente", "Pendiente"],
-        ["cursando", "Cursando"],
-        ["aprobada", "Aprobada"]
-      ].forEach(([valor, texto]) => {
-        const opcion = document.createElement("option");
-
-        opcion.value = valor;
-        opcion.textContent = texto;
-
-        selector.appendChild(opcion);
+        ["pendiente","Pendiente"],
+        ["cursando","Cursando"],
+        ["aprobada","Aprobada"]
+      ].forEach(([valor,texto])=>{
+        const o=document.createElement("option");
+        o.value=valor;
+        o.textContent=texto;
+        selector.appendChild(o);
       });
-
-      selector.value = datos.estado;
-
-      selector.setAttribute(
-        "aria-label",
-        "Estado de " + materia.nombre
-      );
-
-      selector.addEventListener("change", () => {
-        progreso[materia.codigo].estado =
-          selector.value;
-
+      selector.value=datos.estado;
+      selector.addEventListener("change",()=>{
+        progreso[m.codigo].estado=selector.value;
         guardar();
-        dibujarMalla();
+        dibujar();
         actualizarResumen();
       });
-
       tarjeta.appendChild(selector);
 
-      const nota = document.createElement("input");
-
-      nota.type = "number";
-      nota.min = "0";
-      nota.max = "5";
-      nota.step = "0.1";
-
-      nota.placeholder = "Nota (0 a 5)";
-      nota.value = datos.nota ?? "";
-
-      nota.setAttribute(
-        "aria-label",
-        "Nota de " + materia.nombre
-      );
-
-      nota.addEventListener("change", () => {
-        const valor = nota.value.trim();
-
-        if (valor === "") {
-          progreso[materia.codigo].nota = null;
-        } else {
-          const numero = Number(valor);
-
-          if (
-            !Number.isFinite(numero) ||
-            numero < 0 ||
-            numero > 5
-          ) {
+      const nota=document.createElement("input");
+      nota.type="number";
+      nota.min="0";
+      nota.max="5";
+      nota.step="0.1";
+      nota.placeholder="Nota";
+      nota.value=datos.nota??"";
+      nota.setAttribute("aria-label","Nota de "+m.nombre);
+      nota.addEventListener("change",()=>{
+        const valor=nota.value.trim();
+        if(valor===""){
+          progreso[m.codigo].nota=null;
+        }else{
+          const n=Number(valor);
+          if(!Number.isFinite(n)||n<0||n>5){
             alert("Introduce una nota entre 0 y 5.");
-            nota.value = progreso[materia.codigo].nota ?? "";
+            nota.value=progreso[m.codigo].nota??"";
             return;
           }
-
-          progreso[materia.codigo].nota = numero;
+          progreso[m.codigo].nota=n;
         }
-
         guardar();
       });
-
       tarjeta.appendChild(nota);
-
-      columna.appendChild(tarjeta);
+      lista.appendChild(tarjeta);
     });
 
-    contenedor.appendChild(columna);
+    col.appendChild(lista);
+    cont.appendChild(col);
   });
 }
 
-/* =====================================
-   EXPORTAR
-===================================== */
-
-function exportarProgreso() {
-  const contenido = JSON.stringify(
-    progreso,
-    null,
-    2
-  );
-
-  const archivo = new Blob(
-    [contenido],
-    { type: "application/json" }
-  );
-
-  const enlace = document.createElement("a");
-
-  enlace.href = URL.createObjectURL(archivo);
-  enlace.download = "notas_ana_sofia_unad.json";
-
-  enlace.click();
-
-  URL.revokeObjectURL(enlace.href);
+function exportarProgreso(){
+  const blob=new Blob([JSON.stringify(progreso,null,2)],
+    {type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="notas_ana_sofia_unad.json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-/* =====================================
-   IMPORTAR
-===================================== */
+function importarProgreso(evento){
+  const archivo=evento.target.files[0];
+  if(!archivo)return;
 
-function importarProgreso(evento) {
-  const archivo = evento.target.files[0];
-
-  if (!archivo) return;
-
-  const lector = new FileReader();
-
-  lector.onload = () => {
-    try {
-      const datos = JSON.parse(lector.result);
-
-      if (
-        !datos ||
-        typeof datos !== "object" ||
-        Array.isArray(datos)
-      ) {
+  const lector=new FileReader();
+  lector.onload=()=>{
+    try{
+      const datos=JSON.parse(lector.result);
+      if(!datos||typeof datos!=="object"||Array.isArray(datos)){
         throw new Error("Formato incorrecto");
       }
-
-      progreso = datos;
-
-      materiasCompletas().forEach(materia => {
-        if (!progreso[materia.codigo]) {
-          progreso[materia.codigo] = {
-            estado: materia.estado,
-            nota: materia.nota
-          };
+      progreso=datos;
+      todas().forEach(m=>{
+        if(!progreso[m.codigo]){
+          progreso[m.codigo]={estado:m.estado,nota:m.nota};
         }
       });
-
       guardar();
-      dibujarMalla();
+      dibujar();
       actualizarResumen();
-
       alert("Notas importadas correctamente.");
-    } catch {
+    }catch{
       alert("No se pudo importar el archivo.");
     }
   };
-
   lector.readAsText(archivo);
 }
 
-/* =====================================
-   REINICIAR
-===================================== */
-
-function reiniciar() {
-  if (!confirm(
-    "¿Restablecer todas las notas y estados iniciales?"
-  )) {
-    return;
-  }
-
-  progreso = {};
-
-  materiasCompletas().forEach(materia => {
-    progreso[materia.codigo] = {
-      estado: materia.estado,
-      nota: materia.nota
-    };
+function reiniciar(){
+  if(!confirm("¿Restablecer notas y estados iniciales?"))return;
+  progreso={};
+  todas().forEach(m=>{
+    progreso[m.codigo]={estado:m.estado,nota:m.nota};
   });
-
   guardar();
-  dibujarMalla();
+  dibujar();
   actualizarResumen();
 }
 
-/* =====================================
-   INICIO
-===================================== */
-
 cargar();
-crearLeyendas();
-dibujarMalla();
+leyendas();
+dibujar();
 actualizarResumen();
-
 </script>
+
 </body>
 </html>
